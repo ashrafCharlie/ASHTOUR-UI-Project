@@ -6,6 +6,8 @@ class AppTypography {
   AppTypography._();
 
   //headings (playfairDisplay - elegant serif)
+
+  //splash,hero
   static final TextStyle display = GoogleFonts.playfairDisplay(
     fontSize: 40,
     fontWeight: FontWeight.w700,
@@ -14,6 +16,7 @@ class AppTypography {
     color: AppColors.textPrimary,
   );
 
+  //screen title
   static final TextStyle h1 = GoogleFonts.playfairDisplay(
     fontSize: 32,
     fontWeight: FontWeight.w700,
@@ -22,6 +25,7 @@ class AppTypography {
     color: AppColors.textPrimary,
   );
 
+  //section title
   static final TextStyle h2 = GoogleFonts.playfairDisplay(
     fontSize: 24,
     fontWeight: FontWeight.w600,
@@ -29,6 +33,7 @@ class AppTypography {
     color: AppColors.textPrimary,
     );
 
+    //card title
     static final TextStyle h3 = GoogleFonts.playfairDisplay(
       fontSize: 20,
       fontWeight: FontWeight.w600,
@@ -37,6 +42,8 @@ class AppTypography {
 
 
       //body (Inter - clean sans-serif)
+
+      //main description
       static final TextStyle bodyLarge = GoogleFonts.inter(
         fontSize: 16,
         fontWeight: FontWeight.w400,
@@ -44,6 +51,7 @@ class AppTypography {
         color: AppColors.textPrimary,
          );
 
+      //body text
       static final TextStyle body = GoogleFonts.inter(
         fontSize: 14,
         fontWeight: FontWeight.w400,
@@ -51,6 +59,7 @@ class AppTypography {
         color: AppColors.textPrimary,
       );
 
+      //sub text
       static final TextStyle bodySmall = GoogleFonts.inter(
         fontSize: 12,
         fontWeight: FontWeight.w400,
@@ -58,6 +67,7 @@ class AppTypography {
         color: AppColors.textSecondary,
       );
 
+      //button text
       static final TextStyle lebel = GoogleFonts.inter(
         fontSize: 13,
         fontWeight: FontWeight.w500,
@@ -65,6 +75,7 @@ class AppTypography {
         color: AppColors.textPrimary,
       );
 
+      //tiny lebels
       static final TextStyle caption = GoogleFonts.inter(
         fontSize: 11,
         fontWeight: FontWeight.w500,
