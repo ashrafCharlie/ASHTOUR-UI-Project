@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.ashtour.ashtour"
+    namespace = "com.example.travel_and_hotel_booking_ui"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 

@@ -1,0 +1,9 @@
+{
+    "@@locale":  "en",
+
+    "appName": "ASHTOUR",
+    "tagline": "Travel in Style",
+    "welcome": "Welcome",
+    "searchHint": "Where do you want to go?"
+
+}

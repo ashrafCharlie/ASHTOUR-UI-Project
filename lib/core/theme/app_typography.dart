@@ -68,7 +68,7 @@ class AppTypography {
       );
 
       //button text
-      static final TextStyle lebel = GoogleFonts.inter(
+      static final TextStyle label = GoogleFonts.inter(
         fontSize: 13,
         fontWeight: FontWeight.w500,
         letterSpacing: 0.3,
