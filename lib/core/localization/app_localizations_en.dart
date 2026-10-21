@@ -19,4 +19,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchHint => 'Where do you want to go?';
+
+  @override
+  String get category => 'Category';
 }

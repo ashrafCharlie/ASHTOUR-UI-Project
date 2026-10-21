@@ -19,4 +19,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get searchHint => 'আপনি কোথায় যেতে চান?';
+
+  @override
+  String get category => 'বিভাগ';
 }

@@ -4,5 +4,6 @@
     "appName": "ASHTOUR",
     "tagline": "স্টাইল-এ ভ্রমণ করুন",
     "welcome": "স্বাগতম",
-    "searchHint": "আপনি কোথায় যেতে চান?"
+    "searchHint": "আপনি কোথায় যেতে চান?",
+    "category": "বিভাগ"
 }

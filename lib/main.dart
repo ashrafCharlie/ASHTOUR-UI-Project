@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:travel_and_hotel_booking_ui/core/localization/cubit/locale_cubit.dart';
+import 'package:travel_and_hotel_booking_ui/core/theme/cubit/theme_cubit.dart';
 import 'package:travel_and_hotel_booking_ui/features/home/presentation/screens/home_screen.dart';
 import 'core/localization/app_localizations.dart';
 import 'core/theme/app_colors.dart';
@@ -19,31 +20,44 @@ class AshtourApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-       create: (context) => LocaleCubit()..loadSavedLocale() ,
-      child: BlocBuilder<LocaleCubit,Locale>(
-        builder: (context,locale) {
-          return MaterialApp(
-            title: 'ASHTOUR',
-            locale: locale,
-            debugShowCheckedModeBanner: false,
-            theme: AppTheme.dark,
-            // ── Localization setup ───────────────────────
-            localizationsDelegates: const [
-              AppLocalizations.delegate,
-              GlobalMaterialLocalizations.delegate,
-              GlobalWidgetsLocalizations.delegate,
-              GlobalCupertinoLocalizations.delegate,
-            ],
-            supportedLocales: const [
-              Locale('en'),
-              Locale('bn'),
-            ],
+    return MultiBlocProvider(
+         providers: [
+             BlocProvider(
+         create: (context) => LocaleCubit()..loadSavedLocale() ,),
+         BlocProvider(create: (context) => ThemeCubit()..loadSavedTheme(),),
+         ],
+ 
+        child: BlocBuilder<LocaleCubit,Locale>(
+          builder: (context,locale) {
+            return BlocBuilder<ThemeCubit,ThemeMode>(
+              builder: (context,themeMode) {
+                return MaterialApp(
+                  title: 'ASHTOUR',
+                  locale: locale,
+                  debugShowCheckedModeBanner: false,
+                  theme: AppTheme.light,
+                  darkTheme: AppTheme.dark,
+                  themeMode: themeMode ,
 
-            home: const HomeScreen(),
-          );
-        }
-      ),
+                  // ── Localization setup ──
+
+                  localizationsDelegates: const [
+                    AppLocalizations.delegate,
+                    GlobalMaterialLocalizations.delegate,
+                    GlobalWidgetsLocalizations.delegate,
+                    GlobalCupertinoLocalizations.delegate,
+                  ],
+                  supportedLocales: const [
+                    Locale('en'),
+                    Locale('bn'),
+                  ],
+                      
+                  home: const HomeScreen(),
+                );
+              }
+            );
+          }
+        ),
     );
   }
 }

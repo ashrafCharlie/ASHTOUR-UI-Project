@@ -104,4 +104,98 @@ class AppTheme {
         );
     }
 
+
+    static ThemeData get light{
+       return ThemeData(
+            useMaterial3: true,
+            brightness: Brightness.light,
+            scaffoldBackgroundColor: AppColors.lightBackground,
+
+            //color schema - material widgets get colors from here..
+            colorScheme: const ColorScheme.light(
+                primary: AppColors.primary,
+                onPrimary: AppColors.lightBackground,
+                surface: AppColors.lightSurface,
+                onSurface: AppColors.lightTextPrimary,
+                error: AppColors.error,
+                onError: AppColors.lightTextPrimary,
+            ),
+
+
+            //text theme
+            textTheme: TextTheme(
+                displayLarge: AppTypography.display.copyWith(color: AppColors.lightTextPrimary),
+                headlineLarge: AppTypography.h1.copyWith(color: AppColors.lightTextPrimary),
+                headlineMedium: AppTypography.h2.copyWith(color: AppColors.lightTextPrimary),
+                titleLarge: AppTypography.h3.copyWith(color: AppColors.lightTextPrimary),
+                bodyLarge: AppTypography.bodyLarge.copyWith(color: AppColors.lightTextPrimary),
+                bodyMedium: AppTypography.body.copyWith(color: AppColors.lightTextPrimary),
+                bodySmall: AppTypography.bodySmall.copyWith(color: AppColors.lightTextSecondary),
+                labelLarge: AppTypography.label.copyWith(color: AppColors.lightTextPrimary),
+                labelSmall: AppTypography.caption.copyWith(color: AppColors.lightTextMuted),
+            ),
+
+            //AppBar 
+            appBarTheme: const AppBarTheme(
+              backgroundColor: Colors.transparent,
+              elevation: 0,
+              scrolledUnderElevation: 0,
+              centerTitle: false,
+              iconTheme: IconThemeData(color: AppColors.lightTextPrimary),
+              titleTextStyle: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.w600,
+                color: AppColors.lightTextPrimary,
+              ),
+            ),
+
+
+            //Card
+            cardTheme: CardThemeData(
+              color: AppColors.lightSurface,
+              elevation: 0,
+              margin: EdgeInsets.zero,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(AppRadius.lg),
+              )
+            ),
+
+
+            //divider
+            dividerTheme: const DividerThemeData(
+              color: AppColors.lightBorder,
+              thickness: 1,
+              space: 1,
+            ),
+
+
+            //input
+            inputDecorationTheme: InputDecorationTheme(
+              filled: true,
+              fillColor: AppColors.lightSurface,
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 14,
+              ),
+              hintStyle: AppTypography.body.copyWith(
+                color: AppColors.lightTextMuted,
+              ),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(AppRadius.md),
+                borderSide: BorderSide.none,
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(AppRadius.md),
+                borderSide: const BorderSide(color: AppColors.lightBorder),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(AppRadius.md),
+                borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+              ),
+
+            ),
+
+        );
+    }
+
 }
